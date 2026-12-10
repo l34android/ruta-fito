@@ -1,7 +1,10 @@
-NOM Villa Allende, Córdoba [[-31.2936231,-64.2976203,"Villa Allende, Municipio de Villa Allende, Pedanía Calera Norte, Depar"]]
-NOM Monumento Nacional a la Bandera, Rosario [[-32.9475929,-60.6308162,"Monumento Histórico Nacional a la Bandera, 581, Santa Fe, Martin, Rosa"]]
-NOM Bell Ville, Córdoba [[-32.6300707,-62.6888782,"Municipio de Bell Ville, Pedanía Bell Ville, Departamento Unión, Córdo"],[-32.6382138,-62.6997563,"Bell Ville, Municipio de Bell Ville, Pedanía Bell Ville, Departamento "]]
-NOM Villa María, Córdoba [[-32.4106245,-63.2435809,"Villa María, Municipio de Villa María, Pedanía Villa María, Departamen"]]
-NOM Cerro Pan de Azúcar, Villa Allende [[-31.3060732,-64.2400373,"Cerro Pan de Azucar, Country San Isidro, Villa Allende, Municipio de V"]]
-NOM Polideportivo Villa Allende [[-31.2888853,-64.2934227,"Polideportivo Villa Allende, El Ceibo, Lomas Este, Villa Allende, Muni"]]
+NOM Automóvil Club Argentino, Villa María [[-31.4422676,-64.4544403,"Automovil Club Argentino, Country Tierralta, Tejas 4, Villa San Nicolá"],[-31.4424709,-64.4521131,"Automovil Club Argentino, Tejas 4, Villa San Nicolás, Municipio de Mal"]]
+NOM Automóvil Club Argentino, Zárate []
+NOM Automóvil Club Argentino, San Nicolás de los Arroyos []
+NOM Automóvil Club Argentino, Rosario [[-32.9499064,-60.6381534,"Automóvil Club Argentino, Barón de Mauá, Martin, Rosario Centro, Distr"]]
+NOM Automóvil Club Argentino, Bell Ville []
+NOM Automóvil Club Argentino, Cañada de Gómez []
+NOM Automóvil Club Argentino, San Pedro []
 ROUTE 776 km 497 min
+OVERPASS 200 373
+elements 0
