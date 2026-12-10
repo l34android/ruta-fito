@@ -1,10 +1,10 @@
-NOM Automóvil Club Argentino, Villa María [[-31.4422676,-64.4544403,"Automovil Club Argentino, Country Tierralta, Tejas 4, Villa San Nicolá"],[-31.4424709,-64.4521131,"Automovil Club Argentino, Tejas 4, Villa San Nicolás, Municipio de Mal"]]
-NOM Automóvil Club Argentino, Zárate []
-NOM Automóvil Club Argentino, San Nicolás de los Arroyos []
-NOM Automóvil Club Argentino, Rosario [[-32.9499064,-60.6381534,"Automóvil Club Argentino, Barón de Mauá, Martin, Rosario Centro, Distr"]]
-NOM Automóvil Club Argentino, Bell Ville []
-NOM Automóvil Club Argentino, Cañada de Gómez []
-NOM Automóvil Club Argentino, San Pedro []
-ROUTE 776 km 497 min
-OVERPASS 200 373
-elements 0
+<anonymous_script>:1
+<?xml version="1.0" encoding="UTF-8"?>
+^
+
+SyntaxError: Unexpected token '<', "<?xml vers"... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at file:///home/runner/work/ruta-fito/ruta-fito/geo.mjs:6:18
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.22.3
