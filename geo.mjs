@@ -1,22 +1,19 @@
 const UA = { 'User-Agent': 'ruta-fito-diag/1 (github l34android/ruta-fito)' };
-const qs = ['Piedra del Águila, Neuquén', 'Villa El Chocón, Neuquén', 'Choele Choel, Río Negro', 'Plaza Moreno, La Plata', 'Isla 92, Choele Choel'];
-const out = {};
-for (const q of qs) {
-  const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ar&q=${encodeURIComponent(q)}`, { headers: UA });
-  const j = await r.json(); out[q] = j[0] ? [+j[0].lat, +j[0].lon, j[0].display_name.slice(0, 60)] : null;
-  console.log(q, '=>', JSON.stringify(out[q]));
-  await new Promise((s) => setTimeout(s, 1100));
+const sleep = (ms) => new Promise((s) => setTimeout(s, ms));
+const R = 6371, rad = Math.PI / 180;
+const hv = (a, b) => { const h = Math.sin((b[1] - a[1]) * rad / 2) ** 2 + Math.cos(a[1] * rad) * Math.cos(b[1] * rad) * Math.sin((b[0] - a[0]) * rad / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+async function nom(q) { const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=3&countrycodes=ar&q=${encodeURIComponent(q)}`, { headers: UA }); const j = await r.json(); await sleep(1100); return j.map((x) => [+x.lat, +x.lon, x.display_name.slice(0, 70)]); }
+for (const q of ['Villa Allende, Córdoba', 'Monumento Nacional a la Bandera, Rosario', 'Bell Ville, Córdoba', 'Villa María, Córdoba', 'Cerro Pan de Azúcar, Villa Allende', 'Polideportivo Villa Allende']) console.log('NOM', q, JSON.stringify(await nom(q)));
+const start = [-57.88337, -34.87194], end = [-64.2953, -31.2945]; // Berisso, Villa Allende (approx)
+const r = await (await fetch(`https://router.project-osrm.org/route/v1/driving/${start.join(',')};${end.join(',')}?overview=full&geometries=geojson`)).json();
+const coords = r.routes[0].geometry.coordinates; console.log('ROUTE', Math.round(r.routes[0].distance / 1000), 'km', Math.round(r.routes[0].duration / 60), 'min');
+const cum = [0]; for (let i = 1; i < coords.length; i++) cum.push(cum[i - 1] + hv(coords[i - 1], coords[i]));
+const q = `[out:json][timeout:60];(node["amenity"="fuel"]["name"~"ACA|Automóvil Club|Automovil Club",i](-35.0,-64.6,-31.1,-57.7);way["amenity"="fuel"]["name"~"ACA|Automóvil Club|Automovil Club",i](-35.0,-64.6,-31.1,-57.7);node["amenity"="fuel"]["operator"~"ACA|Automóvil Club",i](-35.0,-64.6,-31.1,-57.7);way["amenity"="fuel"]["operator"~"ACA|Automóvil Club",i](-35.0,-64.6,-31.1,-57.7););out center;`;
+const ov = await (await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded', ...UA } })).json();
+const rows = [];
+for (const e of ov.elements) {
+  const p = [e.lon ?? e.center.lon, e.lat ?? e.center.lat];
+  let best = 1e9, bi = 0; for (let i = 0; i < coords.length; i += 3) { const d = hv(p, coords[i]); if (d < best) { best = d; bi = i; } }
+  if (best < 6) rows.push([Math.round(cum[bi]), best.toFixed(1), e.tags.name, e.tags.operator || '', p[1].toFixed(5), p[0].toFixed(5)]);
 }
-const P = (q) => out[q] ? [out[q][1], out[q][0]] : null;
-const legs = {
-  v1: [[-71.33771, -40.15299], P('Piedra del Águila, Neuquén'), P('Villa El Chocón, Neuquén'), P('Choele Choel, Río Negro')],
-  v2: [P('Choele Choel, Río Negro'), [-65.6663, -39.28162], [-64.10458, -38.97338], [-62.33326, -38.70085], [-61.92812, -38.07857]],
-  v3: [[-61.92812, -38.07857], [-60.31249, -36.9097], [-59.88442, -36.79619], [-58.88974, -35.70025], P('Plaza Moreno, La Plata')],
-};
-for (const [k, pts] of Object.entries(legs)) {
-  if (pts.some((p) => !p)) { console.log(k, 'missing point'); continue; }
-  const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${pts.map((p) => p.join(',')).join(';')}?overview=false`);
-  const j = await r.json();
-  const rt = j.routes?.[0];
-  console.log(k, rt ? `${Math.round(rt.distance / 1000)} km ${Math.round(rt.duration / 60)} min legs ${rt.legs.map((l) => Math.round(l.distance / 1000) + 'km/' + Math.round(l.duration / 60) + 'm').join(' ')}` : JSON.stringify(j).slice(0, 200));
-}
+rows.sort((a, b) => a[0] - b[0]).forEach((x) => console.log('ACA', x.join(' | ')));
