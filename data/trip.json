@@ -1,5 +1,5 @@
 {
-  "title": "Ruta Fito · Berisso ⇄ San Martín de los Andes",
+  "title": "Ruta Fito · viajes en la Ranger",
   "vehicle": "Ford Ranger 2.0 biturbo XLT 2023 · autonomía ~600 km",
   "fuelRuleKm": 450,
   "destination": {
@@ -444,6 +444,93 @@
           "lon": -57.9561499,
           "description": "Fin de la travesía. ¡Bienvenidos a casa!",
           "fito": "Fito llegó: agua fresca y siesta.",
+          "dwellMin": 0,
+          "aca": false,
+          "detourKm": 0,
+          "fuel": false
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "leg": "cordoba",
+      "date": "2026-12-11",
+      "label": "Córdoba · Vie 11",
+      "departure": "08:00",
+      "stops": [
+        {
+          "id": "c1-salida",
+          "type": "salida",
+          "name": "Berisso",
+          "lat": -34.87194,
+          "lon": -57.88337,
+          "description": "Rumbo a Córdoba, esta vez sin Fito. Salí con el tanque lleno y compartí la ubicación en tiempo real con el bot.",
+          "fito": "",
+          "dwellMin": 0,
+          "aca": false,
+          "detourKm": 0,
+          "fuel": false
+        },
+        {
+          "id": "c1-maschwitz",
+          "type": "parada",
+          "name": "YPF ACA Ingeniero Maschwitz (Panamericana km 44,5)",
+          "lat": -34.3820027,
+          "lon": -58.751953,
+          "description": "Café después de salir del tránsito de la General Paz. Abierta las 24 horas.",
+          "fito": "",
+          "dwellMin": 20,
+          "aca": true,
+          "detourKm": 0,
+          "fuel": false
+        },
+        {
+          "id": "c1-rosario",
+          "type": "nafta",
+          "name": "YPF ACA Rosario (Bv. Oroño 1302)",
+          "lat": -32.950173,
+          "lon": -60.6551867,
+          "description": "Carga de nafta y almuerzo en la estación del ACA, en pleno Rosario. Desde acá sale la autopista a Córdoba.",
+          "fito": "",
+          "dwellMin": 45,
+          "aca": true,
+          "detourKm": 4,
+          "fuel": true
+        },
+        {
+          "id": "c1-monumento",
+          "type": "parada",
+          "name": "Monumento a la Bandera",
+          "lat": -32.9475929,
+          "lon": -60.6308162,
+          "description": "A 2 km de la estación: subí al mirador de la torre y caminá la costanera del Paraná. Volvés a la autopista por Bv. Oroño.",
+          "fito": "",
+          "dwellMin": 40,
+          "aca": false,
+          "detourKm": 2,
+          "fuel": false
+        },
+        {
+          "id": "c1-villamaria",
+          "type": "nafta",
+          "name": "YPF ACA Villa María (Bv. Alvear 658)",
+          "lat": -32.4149844,
+          "lon": -63.2336106,
+          "description": "Última carga y café antes de Córdoba. La estación es nueva: el ACA la reinauguró este año.",
+          "fito": "",
+          "dwellMin": 20,
+          "aca": true,
+          "detourKm": 5,
+          "fuel": true
+        },
+        {
+          "id": "c1-destino",
+          "type": "destino",
+          "name": "Los Miradores · Villa Allende",
+          "lat": -31.277731,
+          "lon": -64.3142472,
+          "description": "Llegada al depto de Villa Allende, en la parte alta, con vista a las sierras.",
+          "fito": "",
           "dwellMin": 0,
           "aca": false,
           "detourKm": 0,

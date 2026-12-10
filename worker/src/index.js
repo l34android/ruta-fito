@@ -20,7 +20,7 @@ export function legOf(now) {
 const legDays = (now) => { const leg = legOf(now); return days.filter((d) => (d.leg || 'ida') === leg); };
 const fillOdo = (st, now) => (st.fuel?.leg || 'ida') === legOf(now) ? st.fuel.odo : 0;
 const HOME_HIDE_KM = 5;
-const TYPE_ICON = { salida: '🚩', descanso: '🌳', nafta: '⛽', noche: '🛏️', destino: '🏁' };
+const TYPE_ICON = { salida: '🚩', descanso: '🌳', nafta: '⛽', noche: '🛏️', destino: '🏁', parada: '📍' };
 const POS_WRITE_EVERY_MS = 90e3; // one KV write per sample keeps us well under the free daily quota
 const HISTORY_MAX = 12;
 
@@ -93,11 +93,11 @@ function stopAlertText(stop, next, fuel) {
     `${TYPE_ICON[stop.type] || '📍'} <b>Próxima parada en ~${next.etaMin} min</b> (${next.remainingKm} km, llegada ~${next.etaClock})`,
     `<b>${esc(stop.name)}</b>`,
     esc(stop.description),
-    `Para Fito: ${esc(stop.fito)}`,
+    stop.fito ? `Para Fito: ${esc(stop.fito)}` : null,
   ];
   if (stop.detourKm) lines.push(`Desvío: ${stop.detourKm} km de la ruta`);
   if (stop.fuel && fuel?.next?.id === stop.id && fuel.mustFillAtNext) lines.push(`<b>Cargá nafta acá sí o sí:</b> la siguiente carga queda lejos para tu autonomía.`);
-  return lines.join('\n');
+  return lines.filter((l) => l != null).join('\n');
 }
 
 function dayPlanText(day) {
@@ -128,7 +128,7 @@ const famText = {
     ? `¡Llegaron a ${esc(s.name.replace(/ \(destino\)$/, ''))}! Fueron ${Math.round(legDays(Date.now()).reduce((a, d) => a + d.totalKm, 0))} km. Gracias por acompañarlos.`
     : s.type === 'noche'
       ? `Llegaron a ${esc(s.name)} a las ${formatClock(ts)}. Hoy hacen noche acá; mañana sigue la ruta.`
-      : `Pararon en ${esc(s.name)} (${formatClock(ts)}). ${s.type === 'descanso' ? 'Fito está estirando las patas.' : 'Cargando nafta.'}`,
+      : `Pararon en ${esc(s.name)} (${formatClock(ts)}). ${s.type === 'nafta' ? 'Cargando nafta.' : s.type === 'descanso' && s.fito ? 'Fito está estirando las patas.' : ''}`,
 };
 
 async function familySend(env, st, text) {

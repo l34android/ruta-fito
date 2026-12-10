@@ -7,6 +7,7 @@
     nafta: { icon: 'gas-station', label: 'Nafta' },
     noche: { icon: 'bed', label: 'Noche' },
     destino: { icon: 'flag', label: 'Destino' },
+    parada: { icon: 'info-circle', label: 'Parada' },
   };
   const ACCENT = '#32d74b', MUTED = '#636366';
   const $ = (id) => document.getElementById(id);
@@ -19,7 +20,7 @@
 
   let trip, map, me, data = null, selectedDay = null, userPicked = false;
   const lines = {}, pins = {}, legLayers = {};
-  const LEGS = [['ida', 'Ida'], ['vuelta', 'Vuelta']];
+  const LEGS = [['ida', 'Ida'], ['vuelta', 'Vuelta'], ['cordoba', 'Córdoba']];
   const legOfDay = (id) => trip.days.find((d) => d.id === id)?.leg || 'ida';
   const defaultDay = () => (trip.days.find((d) => d.date === arDate()) || trip.days.filter((d) => d.date <= arDate()).at(-1) || trip.days[0]).id;
   let shownLeg = null;
@@ -79,7 +80,7 @@
     } else if (here > 0) {
       const s = day.stops[here];
       icon = TYPE[s.type].icon; title = `Parados en ${cleanName(s.name)}`;
-      sub = `Desde las ${clock(plan.stops[here].arrivedAt)}. ${s.type === 'descanso' ? 'Fito está estirando las patas.' : s.type === 'nafta' ? 'Cargando nafta.' : ''}`;
+      sub = `Desde las ${clock(plan.stops[here].arrivedAt)}. ${s.type === 'descanso' && s.fito ? 'Fito está estirando las patas.' : s.type === 'nafta' ? 'Cargando nafta.' : ''}`;
     } else if (data.next) {
       const s = stopById(data.next.id);
       icon = 'route'; title = `En ruta hacia ${cleanName(s.name)}`;
