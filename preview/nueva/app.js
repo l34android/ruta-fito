@@ -7,6 +7,7 @@
   const TYPE = {
     salida: { icon: 'map-pin', label: 'Salida' }, descanso: { icon: 'trees', label: 'Descanso con verde' },
     nafta: { icon: 'gas-station', label: 'Carga de nafta' }, noche: { icon: 'bed', label: 'Noche' }, destino: { icon: 'flag', label: 'Destino' },
+    parada: { icon: 'map-pin', label: 'Parada' },
   };
   const ACCENT = '#32d74b', MUTED = '#636366';
   const svg = (n, cls = 'icon') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -20,7 +21,7 @@
 
   let trip, map, me, meMode = null, data = null, selectedDay = null, userPickedDay = false;
   const pins = {}, lines = {}, legLayers = {};
-  const LEGS = [['ida', 'Ida'], ['vuelta', 'Vuelta']];
+  const LEGS = [['ida', 'Ida'], ['vuelta', 'Vuelta'], ['cordoba', 'Córdoba']];
   const legOfDay = (id) => trip.days.find((d) => d.id === id)?.leg || 'ida';
   const defaultDay = () => (trip.days.find((d) => d.date === arDate()) || trip.days.filter((d) => d.date <= arDate()).at(-1) || trip.days[0]).id;
   let shownLeg = null;

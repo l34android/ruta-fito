@@ -7,6 +7,7 @@
     nafta: { icon: 'gas-station', label: 'Carga de nafta' },
     noche: { icon: 'bed', label: 'Noche' },
     destino: { icon: 'flag', label: 'Destino' },
+    parada: { icon: 'info-circle', label: 'Parada' },
   };
   const ACCENT = '#32d74b', MUTED = '#636366';
   const $ = (id) => document.getElementById(id);
@@ -20,7 +21,7 @@
 
   let trip, map, meMarker, follow = true, status = null, selectedDay = 'd1', userPickedDay = false;
   const stopMarkers = {}, routeLines = {}, legLayers = {};
-  const LEGS = [['ida', 'Ida'], ['vuelta', 'Vuelta']];
+  const LEGS = [['ida', 'Ida'], ['vuelta', 'Vuelta'], ['cordoba', 'Córdoba']];
   const legOfDay = (id) => trip.days.find((d) => d.id === id)?.leg || 'ida';
   // Today's day, or the last one already started (e.g. a rest day in between), or the first.
   const defaultDay = () => (trip.days.find((d) => d.date === arDate()) || trip.days.filter((d) => d.date <= arDate()).at(-1) || trip.days[0]).id;
@@ -149,7 +150,7 @@
           <h3 class="row-title">${esc(s.name)}</h3>
           <p class="row-meta">${meta}</p>
           <p class="row-desc">${esc(s.description)}</p>
-          <p class="note">${svg('dog')}<span>${esc(s.fito)}</span></p>
+          ${s.fito ? `<p class="note">${svg('dog')}<span>${esc(s.fito)}</span></p>` : ''}
         </div>
         <a class="icon-btn" href="${waze(s)}" target="_blank" rel="noopener" title="Abrir en Waze" aria-label="Abrir ${esc(s.name)} en Waze">${svg('brand-waze')}</a>`;
       const focus = () => { setFollow(false); map.setView([s.lat, s.lon], 13); stopMarkers[s.id]?.marker.openPopup(); };
@@ -178,7 +179,8 @@
     $('next-type').textContent = [TYPE[stop.type].label, stop.aca ? 'ACA' : null, stop.detourKm ? `desvío ${stop.detourKm} km` : null].filter(Boolean).join(' · ');
     $('next-km').textContent = km; $('next-eta').textContent = eta; $('next-min').textContent = min;
     $('next-desc').textContent = stop.description;
-    $('next-fito').textContent = stop.fito;
+    $('next-fito').textContent = stop.fito || '';
+    $('next-fito').parentElement.hidden = !stop.fito;
     $('next-waze').href = waze(stop);
     $('next-waze').setAttribute('aria-label', `Abrir ${stop.name} en Waze`);
     for (const [id, { marker, stop: s }] of Object.entries(stopMarkers)) marker.setIcon(pinIcon(s, id === stop.id));

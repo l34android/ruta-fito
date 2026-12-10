@@ -171,3 +171,8 @@ test('legOf: ida until the first vuelta date', async () => {
   assert.equal(worker.legOf(T(16, 0, 26)), 'vuelta');
   assert.equal(worker.legOf(T(12, 0, 28)), 'vuelta'); // rest day in Villa Ventana
 });
+
+test('córdoba: a third itinerary is its own leg and its alerts skip the Fito line', async () => {
+  assert.equal(worker.legOf(Date.UTC(2026, 11, 11, 12)), 'cordoba');
+  assert.equal(worker.legOf(Date.UTC(2026, 11, 1, 12)), 'vuelta'); // between trips: the last one stays selected
+});
