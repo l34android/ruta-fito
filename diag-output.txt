@@ -1,10 +1,17 @@
-<anonymous_script>:1
-<?xml version="1.0" encoding="UTF-8"?>
-^
-
-SyntaxError: Unexpected token '<', "<?xml vers"... is not valid JSON
-    at JSON.parse (<anonymous>)
-    at file:///home/runner/work/ruta-fito/ruta-fito/geo.mjs:6:18
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-
-Node.js v24.22.3
+deploy.yml 00d9587 completed success
+  10:30  km 0	Berisso
+  09:00  km 0	Villa Ventana
+  10:00  km 0	Arroyito
+  15:00  km 0	San Martín de los Andes
+  08:00  km 0	Villa El Chocón
+  09:30  km 0	Villa Ventana
+c1: 796 km, 548 min driving, 5015 pts
+⚠️ 479 km without fuel before ACA Choele Choel (RN22 km 997)
+  08:00  km 0	Berisso
+  09:25  km 109.8	YPF ACA Ingeniero Maschwitz (Panamericana km 44,5)
+  12:28  km 359.9	YPF ACA Rosario (Bv. Oroño 1302)
+  13:21  km 363.9	Monumento a la Bandera
+  16:48  km 624.2	YPF ACA Villa María (Bv. Alvear 658)
+  19:13  km 796	Los Miradores · Villa Allende
+preview.yml f4ce91f in_progress 
+run 48440496386 is still in progress; logs will be available when it is complete
